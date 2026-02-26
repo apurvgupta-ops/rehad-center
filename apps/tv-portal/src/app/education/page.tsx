@@ -23,7 +23,7 @@ export default function EducationPage() {
         <div className="grid grid-cols-2 gap-6 max-w-5xl mx-auto">
           {categories.map((cat, i) => (
             <button key={cat.id} data-focus-index={i} className="tv-card text-left"
-              onClick={() => router.push(`/education/${cat.id}?token=${token}`)}>
+              onClick={() => router.push(token ? `/education/${cat.id}?token=${token}` : `/education/${cat.id}`)}>
               <h3 className="text-tv-sm font-bold mb-2">{cat.name}</h3>
               <p className="text-tv-xs text-gray-400">{cat.videos?.length ?? 0} videos</p>
             </button>

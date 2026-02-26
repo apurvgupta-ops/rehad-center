@@ -48,7 +48,7 @@ export default function EducationVideoPage() {
             Replay
           </FocusableButton>
         )}
-        <FocusableButton focusIndex={11} variant="outline" onClick={() => router.push(`/dashboard?token=${token}`)}>
+        <FocusableButton focusIndex={11} variant="outline" onClick={() => router.push(token ? `/dashboard?token=${token}` : "/dashboard")}>
           Return to Home
         </FocusableButton>
       </div>

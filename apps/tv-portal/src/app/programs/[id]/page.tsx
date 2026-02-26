@@ -44,10 +44,10 @@ export default function ProgramExecutionPage() {
             <FocusableButton focusIndex={0} onClick={() => { setCurrentIndex(0); setCompleted(false); }}>
               Replay Program
             </FocusableButton>
-            <FocusableButton focusIndex={1} variant="accent" onClick={() => router.push(`/dashboard?token=${token}`)}>
+            <FocusableButton focusIndex={1} variant="accent" onClick={() => router.push(token ? `/dashboard?token=${token}` : "/dashboard")}>
               Return to Menu
             </FocusableButton>
-            <FocusableButton focusIndex={2} variant="outline" onClick={() => router.push(`/education?token=${token}`)}>
+            <FocusableButton focusIndex={2} variant="outline" onClick={() => router.push(token ? `/education?token=${token}` : "/education")}>
               Education
             </FocusableButton>
           </div>

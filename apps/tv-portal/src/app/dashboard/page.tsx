@@ -12,11 +12,15 @@ export default function DashboardPage() {
   const router = useRouter();
   const token = searchParams.get("token");
   const [sessionData, setSessionData] = useState<any>(null);
+  const [demoMode, setDemoMode] = useState(false);
   const { focusIndex } = useTVNavigation(5);
 
   useEffect(() => {
-    if (!token) { router.replace("/"); return; }
-    api.getSession(token).then(setSessionData).catch(() => router.replace("/"));
+    if (!token) {
+      setDemoMode(true);
+      return;
+    }
+    api.getSession(token).then(setSessionData).catch(() => setDemoMode(true));
   }, [token, router]);
 
   const handleExit = useCallback(async () => {
@@ -33,26 +37,35 @@ export default function DashboardPage() {
   }, [token]);
 
   const patient = sessionData?.patient;
-  if (!patient) return <div className="flex items-center justify-center h-full text-tv-lg">Loading...</div>;
+  const queryPrefix = token ? `?token=${token}` : "?";
+  const qJoin = token ? "&" : "";
+
+  if (!patient && !demoMode) {
+    return <div className="flex items-center justify-center h-full text-tv-lg">Loading...</div>;
+  }
+
+  const patientName = patient?.name;
+  const surgeryType = patient?.surgeryType;
+  const recoveryStage = patient?.recoveryStage;
 
   return (
     <div className="flex flex-col h-full">
-      <TVHeader title={patient.name ? `Welcome, ${patient.name}` : "Your Recovery Dashboard"} />
+      <TVHeader title={patientName ? `Welcome, ${patientName}` : "Your Recovery Dashboard"} />
       <div className="flex-1 px-12 py-8">
         <div className="grid grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {patient.recoveryStage && (
+          {recoveryStage && surgeryType && (
             <FocusableButton focusIndex={0} variant="accent" className="col-span-2 py-10 text-tv-lg"
-              onClick={() => router.push(`/programs?token=${token}&condition=${patient.surgeryType}&stage=${patient.recoveryStage}`)}>
+              onClick={() => router.push(`/programs${queryPrefix}${qJoin}condition=${surgeryType}&stage=${recoveryStage}`)}>
               Today&apos;s Recovery Guide
             </FocusableButton>
           )}
-          <FocusableButton focusIndex={1} onClick={() => router.push(`/programs?token=${token}&condition=hip`)}>
+          <FocusableButton focusIndex={1} onClick={() => router.push(`/programs${queryPrefix}${qJoin}condition=hip`)}>
             Hip Recovery
           </FocusableButton>
-          <FocusableButton focusIndex={2} onClick={() => router.push(`/programs?token=${token}&condition=knee`)}>
+          <FocusableButton focusIndex={2} onClick={() => router.push(`/programs${queryPrefix}${qJoin}condition=knee`)}>
             Knee Recovery
           </FocusableButton>
-          <FocusableButton focusIndex={3} onClick={() => router.push(`/education?token=${token}`)}>
+          <FocusableButton focusIndex={3} onClick={() => router.push(`/education${queryPrefix}`)}>
             Education
           </FocusableButton>
           <FocusableButton focusIndex={4} variant="outline" onClick={handleExit}>

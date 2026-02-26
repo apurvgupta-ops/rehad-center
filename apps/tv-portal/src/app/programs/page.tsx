@@ -18,17 +18,32 @@ export default function ProgramsPage() {
   const [programs, setPrograms] = useState<any[]>([]);
 
   useEffect(() => {
-    if (!condition) return;
-    api.getPrograms(condition).then((data: any) => {
-      const filtered = stage ? data.filter((p: any) => p.stageLabel === stage) : data;
-      setPrograms(filtered);
-    });
+    const fetchPrograms = async () => {
+      try {
+        const data: any = condition
+          ? await api.getPrograms(condition)
+          : await api.getPrograms();
+        const filtered = stage
+          ? data.filter((p: any) => p.stageLabel === stage)
+          : data;
+        setPrograms(filtered);
+      } catch (err) {
+        console.error("Failed to load programs:", err);
+      }
+    };
+    fetchPrograms();
   }, [condition, stage]);
 
   const { focusIndex } = useTVNavigation(programs.length + 1);
 
-  const title = condition ? CONDITION_LABELS[condition] || "Programs" : "Programs";
+  const title = condition
+    ? CONDITION_LABELS[condition] || "Programs"
+    : "All Programs";
   const subtitle = stage ? STAGE_LABELS[stage] : undefined;
+
+  const buildLink = (path: string) => {
+    return token ? `${path}?token=${token}` : path;
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -36,18 +51,28 @@ export default function ProgramsPage() {
       <div className="flex-1 px-12 py-8 overflow-y-auto">
         <div className="grid grid-cols-2 gap-6 max-w-5xl mx-auto">
           {programs.map((p, i) => (
-            <ProgramCard key={p.id} name={p.name} duration={p.estimatedDuration}
-              exerciseCount={p._count?.exercises ?? p.exercises?.length ?? 0} focusIndex={i}
-              onClick={() => router.push(`/programs/${p.id}?token=${token}`)}
+            <ProgramCard
+              key={p.id}
+              name={p.name}
+              duration={p.estimatedDuration}
+              exerciseCount={p._count?.exercises ?? p.exercises?.length ?? 0}
+              focusIndex={i}
+              onClick={() => router.push(buildLink(`/programs/${p.id}`))}
             />
           ))}
         </div>
         {programs.length === 0 && (
-          <p className="text-center text-tv-base text-gray-400 mt-20">No programs available</p>
+          <p className="text-center text-tv-base text-gray-400 mt-20">
+            No programs available
+          </p>
         )}
       </div>
       <div className="px-12 py-6">
-        <FocusableButton focusIndex={programs.length} variant="outline" onClick={() => router.back()}>
+        <FocusableButton
+          focusIndex={programs.length}
+          variant="outline"
+          onClick={() => router.back()}
+        >
           Back
         </FocusableButton>
       </div>
