@@ -1,0 +1,21 @@
+{
+  "name": "Recovery Portal",
+  "short_name": "Recovery",
+  "description": "Connect to your hospital TV recovery session",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9FAFB",
+  "theme_color": "#0066CC",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

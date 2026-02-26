@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 16px; }
+  body {
+    @apply bg-surface text-white antialiased;
+    overflow: hidden;
+  }
+  *:focus {
+    @apply outline-none ring-4 ring-accent ring-offset-2 ring-offset-surface rounded-lg;
+  }
+}
+
+@layer components {
+  .tv-card {
+    @apply bg-surface-card rounded-2xl p-8 transition-all duration-200;
+  }
+  .tv-card:focus, .tv-card.focused {
+    @apply ring-4 ring-accent scale-105 shadow-2xl;
+  }
+  .tv-btn {
+    @apply bg-primary text-white font-bold py-6 px-10 rounded-xl text-tv-sm transition-all duration-200;
+  }
+  .tv-btn:focus, .tv-btn.focused {
+    @apply bg-primary-light ring-4 ring-accent scale-105;
+  }
+}
