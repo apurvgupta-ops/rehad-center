@@ -10,10 +10,11 @@
   },
   "dependencies": {
     "@rehab/shared": "workspace:*",
+    "dotenv": "^17.3.1",
+    "html5-qrcode": "^2.3.8",
     "next": "^15.2.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "html5-qrcode": "^2.3.8"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
